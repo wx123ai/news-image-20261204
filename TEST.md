@@ -20,8 +20,15 @@ the entry program itself needs only the Python standard library).
 - Identical: yes. The output hash also matches the repository's
   `entry.png` byte for byte.
 
-The program uses only the standard library (`os`, `shutil`, `sys`),
-makes no network calls, and only copies the shipped image.
+The program uses only the standard library (`pathlib`, `sys`,
+`hashlib`), makes no network calls, and only copies the shipped
+image. After copying it re-reads the output and checks its size and
+SHA-256 before reporting success.
+
+Re-test after the 2026-12-04 rewrite of `main.py` (chunked copy plus
+hash verification): two runs in sequence, same output both times,
+SHA-256 `7ac453125cd0f7fe51f1260ec80ed1c923d5455a1f16d4e2c8b6e2be9b827c1b`,
+identical to the repository's `entry.png`.
 
 ## Visual check
 
